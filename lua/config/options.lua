@@ -48,3 +48,8 @@ opt.completeopt = { "menu", "menuone", "noselect" }
 -- Windows 下建议把 shell 设成 PowerShell（可选）
 -- opt.shell = "pwsh"
 -- opt.shellcmdflag = "-NoLogo -ExecutionPolicy RemoteSigned -Command"
+
+-- 关掉用不到的 provider，消除 :checkhealth 里的相关警告
+-- （以后要用 Perl/Ruby 插件的话，删掉对应这行再装好 ruby/perl 就行）
+g.loaded_perl_provider = 0
+g.loaded_ruby_provider = 0

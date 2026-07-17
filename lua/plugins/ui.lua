@@ -1,10 +1,26 @@
 -- lua/plugins/ui.lua
 -- 一些让编辑体验更好的小插件，跟 LSP/补全无关，单独归到一个文件方便管理
 return {
+  -- 图标库：比 nvim-web-devicons 更快更轻量，且内置对 nvim-web-devicons API 的兼容层，
+  -- 这样依赖 devicons 的插件（lualine、nvim-tree 等）不用改也能用
+  {
+    "echasnovski/mini.icons",
+    lazy = true,
+    version = false,
+    opts = {},
+    init = function()
+      -- 让仍在 require("nvim-web-devicons") 的插件透明地用上 mini.icons
+      package.preload["nvim-web-devicons"] = function()
+        require("mini.icons").mock_nvim_web_devicons()
+        return package.loaded["nvim-web-devicons"]
+      end
+    end,
+  },
+
   -- 底部状态栏
   {
     "nvim-lualine/lualine.nvim",
-    dependencies = { "nvim-tree/nvim-web-devicons" },
+    dependencies = { "echasnovski/mini.icons" },
     event = "VeryLazy",
     opts = { options = { theme = "tokyonight" } },
   },
@@ -40,7 +56,7 @@ return {
   -- 左侧文件树
   {
     "nvim-tree/nvim-tree.lua",
-    dependencies = { "nvim-tree/nvim-web-devicons" },
+    dependencies = { "echasnovski/mini.icons" },
     keys = {
       { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "打开/关闭文件树" },
     },

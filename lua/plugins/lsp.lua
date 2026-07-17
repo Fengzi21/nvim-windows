@@ -1,17 +1,36 @@
 -- lua/plugins/lsp.lua
 return {
   "neovim/nvim-lspconfig",
-  event = { "BufReadPre", "BufNewFile" },
+  -- 加上 VeryLazy：保证哪怕没打开任何 buffer（比如刚启动就跑 :checkhealth）
+  -- nvim-lspconfig 自带的各 server 默认配置（vim.lsp.config）也已经注册好，
+  -- 不会再出现 "config not found, ensure vim.lsp.config('xxx') was called" 的警告
+  event = { "BufReadPre", "BufNewFile", "VeryLazy" },
   dependencies = {
     "mason.nvim",
     "mason-lspconfig.nvim",
     "saghen/blink.cmp", -- 需要拿 blink.cmp 提供的 capabilities 告诉 LSP 支持哪些补全能力
   },
   config = function()
-    local lspconfig = require("lspconfig")
+    -- 2025年之后 mason-lspconfig v2 删掉了 setup_handlers/handlers，
+    -- 改成配合 Neovim 0.11+ 原生的 vim.lsp.config() / vim.lsp.enable()。
+    -- mason-lspconfig 装好某个 server 后会自动帮你调用 vim.lsp.enable()，
+    -- 我们只需要用 vim.lsp.config() 声明每个 server 的具体配置就行，不用再手动 setup{} 了。
 
-    -- 让 LSP 知道我们有 blink.cmp 提供的补全能力（比如 snippet 支持等）
     local capabilities = require("blink.cmp").get_lsp_capabilities()
+
+    -- '*' 是给所有 server 用的默认配置，之后每个 server 的配置会跟这份合并
+    vim.lsp.config("*", {
+      capabilities = capabilities,
+    })
+
+    -- 给 lua_ls 单独加点设置，会跟上面的默认配置自动合并（capabilities 依然生效）
+    vim.lsp.config("lua_ls", {
+      settings = {
+        Lua = {
+          diagnostics = { globals = { "vim" } }, -- 认识 vim 这个全局变量，不再报警告
+        },
+      },
+    })
 
     -- 光标悬停在报错/警告上时自动弹出诊断信息
     vim.diagnostic.config({
@@ -37,27 +56,6 @@ return {
         map("<leader>d", vim.diagnostic.open_float, "查看诊断详情")
         map("[d", vim.diagnostic.goto_prev, "上一个诊断")
         map("]d", vim.diagnostic.goto_next, "下一个诊断")
-      end,
-    })
-
-    -- mason-lspconfig 会自动帮每个装好的 server 调用 lspconfig[server].setup{}
-    -- 这里用 handlers 统一注入 capabilities；个别 server 想单独定制配置也可以单写一个 handler
-    require("mason-lspconfig").setup_handlers({
-      function(server_name)
-        lspconfig[server_name].setup({
-          capabilities = capabilities,
-        })
-      end,
-
-      ["lua_ls"] = function()
-        lspconfig.lua_ls.setup({
-          capabilities = capabilities,
-          settings = {
-            Lua = {
-              diagnostics = { globals = { "vim" } }, -- 认识 vim 这个全局变量，不再报警告
-            },
-          },
-        })
       end,
     })
   end,

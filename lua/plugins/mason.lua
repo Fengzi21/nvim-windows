@@ -23,7 +23,9 @@ return {
         "cssls",
         "jsonls",
       },
-      automatic_installation = true,
+      -- v2 版本用这个代替旧的 automatic_installation：
+      -- 装好的 server 会自动调用 vim.lsp.enable()，不用我们再手动接线
+      automatic_enable = true,
     },
   },
 }
