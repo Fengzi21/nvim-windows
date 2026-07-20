@@ -29,7 +29,14 @@ return {
   {
     "folke/which-key.nvim",
     event = "VeryLazy",
-    opts = {},
+    opts = {
+      spec = {
+        { "<leader>f", group = "查找 (Telescope)" },
+        { "<leader>s", group = "分屏" },
+        { "<leader>t", group = "终端" },
+        { "<leader>p", group = "预览" },
+      },
+    },
   },
 
   -- 在行号旁边显示 Git 修改/新增/删除标记
