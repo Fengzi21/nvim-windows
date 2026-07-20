@@ -8,6 +8,11 @@ return {
     { "<leader>tt", "<cmd>ToggleTerm direction=float<cr>", desc = "浮动终端" },
     { "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", desc = "水平终端" },
     { "<leader>tv", "<cmd>ToggleTerm direction=vertical size=60<cr>", desc = "垂直终端" },
+    -- 注意：光是把 open_mapping 写进 opts 里不够，插件是懒加载的（只在用到 cmd/keys 时才加载），
+    -- 在插件真正加载之前按 Ctrl+\ 是没有反应的。这里显式声明这个键，
+    -- 好让 lazy.nvim 知道"第一次按下它就该去加载插件"，加载完之后 toggleterm 自己的
+    -- open_mapping 会接管，行为和普通的 ToggleTerm 命令一致（记住上次用的方向、可在多种模式下用）
+    { [[<c-\>]], "<cmd>ToggleTerm direction=float<cr>", mode = { "n", "i", "t" }, desc = "浮动终端 (开关)" },
   },
   opts = {
     size = function(term)

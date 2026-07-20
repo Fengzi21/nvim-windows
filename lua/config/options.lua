@@ -37,6 +37,7 @@ opt.mouse = "a"                -- 允许鼠标操作（点击移动光标、拖�
 opt.showmode = false            -- 底部状态栏已经有模式信息了，命令行区不用再显示 -- INSERT --
 opt.showcmd = true              -- 命令行区显示正在输入的按键序列，方便确认多键组合
 opt.laststatus = 3              -- 全局状态栏（所有分屏共用一条，而不是每个分屏一条）
+opt.showtabline = 2             -- 顶部标签栏常驻显示（配合 bufferline.nvim，否则只有开多个 tabpage 才会出现）
 opt.pumheight = 10              -- 补全弹出菜单最多显示 10 行，超出部分滚动
 opt.numberwidth = 2             -- 行号列宽度（默认 4，2 够用，省出更多编辑区）
 opt.fillchars:append({ eob = " " }) -- 隐藏文件末尾之后的 ~ 符号

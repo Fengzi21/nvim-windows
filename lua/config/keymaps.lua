@@ -22,9 +22,8 @@ map("n", "<leader>sx", ":close<CR>", { desc = "关闭当前分屏" })
 -- 取消搜索高亮
 map("n", "<leader>nh", ":nohl<CR>", { desc = "清除搜索高亮" })
 
--- 缓冲区(buffer)切换
-map("n", "<S-l>", ":bnext<CR>", { desc = "下一个 buffer" })
-map("n", "<S-h>", ":bprevious<CR>", { desc = "上一个 buffer" })
+-- 缓冲区(buffer)切换：绑定在 lua/plugins/bufferline.lua 里
+-- （用 BufferLineCyclePrev/Next，顺序跟顶部标签栏保持一致，比 :bnext/:bprevious 更符合直觉）
 
 -- 保持选中并整体缩进（visual 模式下按 < > 不会退出选中）
 map("v", "<", "<gv")

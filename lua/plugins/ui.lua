@@ -35,6 +35,7 @@ return {
         { "<leader>s", group = "分屏" },
         { "<leader>t", group = "终端" },
         { "<leader>p", group = "预览" },
+        { "<leader>b", group = "Buffer" },
       },
     },
   },
