@@ -50,6 +50,8 @@ return {
         end
         map("gd", vim.lsp.buf.definition, "跳转到定义")
         map("gr", vim.lsp.buf.references, "查看所有引用")
+        map("gI", vim.lsp.buf.implementation, "跳转到实现")
+        map("gy", vim.lsp.buf.type_definition, "跳转到类型定义")
         map("K", vim.lsp.buf.hover, "查看文档/悬浮提示")
         map("<leader>rn", vim.lsp.buf.rename, "重命名")
         map("<leader>ca", vim.lsp.buf.code_action, "代码操作")
